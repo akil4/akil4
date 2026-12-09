@@ -211,3 +211,71 @@ test('fetchAllTelemetry isolates source failures, skips forks, and forwards auth
     false
   );
 });
+
+test('fetchAllTelemetry handles HTTP 200 malformed payloads, invalid types, and partial repo language failures', async () => {
+  const fakeFetch = async (url) => {
+    if (url.includes('/contributions')) {
+      return new Response('<html>error</html>', { status: 200 });
+    }
+    if (url.includes('/users/akil4/repos')) {
+      return Response.json([
+        {
+          name: 'repo-ok',
+          fork: false,
+          stargazers_count: 2,
+          languages_url: 'https://api.github.com/repos/akil4/repo-ok/languages',
+        },
+        {
+          name: 'repo-bad-lang',
+          fork: false,
+          stargazers_count: 3,
+          languages_url: 'https://api.github.com/repos/akil4/repo-bad-lang/languages',
+        },
+      ]);
+    }
+    if (url.includes('repo-ok/languages')) {
+      return Response.json({ TypeScript: 800, Python: 200 });
+    }
+    if (url.includes('repo-bad-lang/languages')) {
+      return new Response('rate limited', { status: 500 });
+    }
+    if (url.includes('npmjs.org')) {
+      return Response.json({ downloads: 'bad-number' });
+    }
+    if (url.includes('open-vsx.org')) {
+      return new Response('not json at all', { status: 200 });
+    }
+    if (url.includes('lichess.org')) {
+      return Response.json({ perfs: { rapid: { rating: -5 } } });
+    }
+    if (url.includes('chess.com')) {
+      return Response.json({ chess_rapid: { last: { rating: 'nan' } } });
+    }
+    throw new Error(`Unexpected URL: ${url}`);
+  };
+
+  const config = {
+    username: 'akil4',
+    handles: { lichess: 'akil4', chesscom: 'daikdiil' },
+    packages: {
+      npm: 'conventionalize',
+      openVsxNamespace: 'akil4',
+      openVsxExtension: 'conventionalize-vscode',
+    },
+  };
+
+  const partial = await fetchAllTelemetry(config, { fetchFn: fakeFetch });
+
+  assert.equal(partial.contributions12m, undefined);
+  assert.equal(partial.publicRepos, 2);
+  assert.equal(partial.totalStars, 5);
+  assert.deepEqual(partial.topLanguages, [
+    { name: 'TypeScript', pct: 80 },
+    { name: 'Python', pct: 20 },
+  ]);
+  assert.equal(partial.npmLastMonth, undefined);
+  assert.equal(partial.openVsxDownloads, undefined);
+  assert.equal(partial.openVsxVersion, undefined);
+  assert.equal(partial.lichessRapid, undefined);
+  assert.equal(partial.chesscomRapid, undefined);
+});

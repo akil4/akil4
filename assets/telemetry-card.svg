@@ -13,7 +13,7 @@
   <text x="144" y="100" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">357 contributions · 7 repos · 4 stars</text>
 
   <text x="28" y="128" fill="#737373" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">top stack</text>
-  <text x="144" y="128" fill="#D4D4D4" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">TypeScript 37% · JavaScript 36% · Python 27%</text>
+  <text data-stack-summary="1" x="144" y="128" fill="#D4D4D4" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">TypeScript 37% · JavaScript 36% · Python 27%</text>
 
   <rect data-lang-bar="TypeScript" x="28" y="148" width="126" height="6" fill="#E10600" />
   <rect data-lang-bar="JavaScript" x="154" y="148" width="122" height="6" fill="#A3A3A3" />

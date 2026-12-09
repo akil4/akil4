@@ -116,6 +116,9 @@ function renderReadingBlock(config, nowDate) {
   return quoteTexts.join('\n  ');
 }
 
+const safeInt = (value, fallback = 0) =>
+  typeof value === 'number' && Number.isFinite(value) ? Math.round(value) : fallback;
+
 /**
  * Render the 840x240 two-column Pit-Wall live telemetry and off-the-clock SVG card.
  * @param {object} config
@@ -124,13 +127,17 @@ function renderReadingBlock(config, nowDate) {
  * @returns {string}
  */
 export function renderTelemetrySvg(config, telemetry, nowDate = new Date()) {
-  const npmLine = `npm ${formatCompactNumber(telemetry.npmLastMonth)}/mo · openvsx ${formatCompactNumber(telemetry.openVsxDownloads)} (v${escapeXml(telemetry.openVsxVersion || '1.0.0')})`;
-  const githubLine = `${formatCompactNumber(telemetry.contributions12m)} contributions · ${telemetry.publicRepos} repos · ${telemetry.totalStars} stars`;
-  const stackSummary = (telemetry.topLanguages || [])
+  const version = typeof telemetry.openVsxVersion === 'string' && telemetry.openVsxVersion.trim()
+    ? telemetry.openVsxVersion.trim()
+    : '1.0.0';
+  const npmLine = `npm ${formatCompactNumber(telemetry.npmLastMonth)}/mo · openvsx ${formatCompactNumber(telemetry.openVsxDownloads)} (v${version})`;
+  const githubLine = `${formatCompactNumber(telemetry.contributions12m)} contributions · ${safeInt(telemetry.publicRepos)} repos · ${safeInt(telemetry.totalStars)} stars`;
+  const rawStack = (telemetry.topLanguages || [])
     .slice(0, 3)
-    .map((lang) => `${escapeXml(lang.name)} ${lang.pct}%`)
+    .map((lang) => `${lang?.name || 'Other'} ${safeInt(lang?.pct)}%`)
     .join(' · ');
-  const chessLine = `lichess ${telemetry.lichessRapid} · chess.com ${telemetry.chesscomRapid}`;
+  const stackSummary = rawStack ? wrapLines(rawStack, 44, 1)[0] || '' : 'TypeScript 100%';
+  const chessLine = `lichess ${safeInt(telemetry.lichessRapid)} · chess.com ${safeInt(telemetry.chesscomRapid)}`;
   const updatedAt = escapeXml(telemetry.updatedAt || nowDate.toISOString().slice(0, 10));
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" width="840" height="240" role="img" aria-label="Live telemetry and off-the-clock status">
@@ -148,7 +155,7 @@ export function renderTelemetrySvg(config, telemetry, nowDate = new Date()) {
   <text x="144" y="100" fill="#FAFAFA" font-family='${MONO_FONT}' font-size="11">${escapeXml(githubLine)}</text>
 
   <text x="28" y="128" fill="#737373" font-family='${MONO_FONT}' font-size="11">top stack</text>
-  <text x="144" y="128" fill="#D4D4D4" font-family='${MONO_FONT}' font-size="11">${stackSummary || 'TypeScript 100%'}</text>
+  <text data-stack-summary="1" x="144" y="128" fill="#D4D4D4" font-family='${MONO_FONT}' font-size="11">${escapeXml(stackSummary)}</text>
 
   ${buildLanguageBarRects(telemetry.topLanguages, 28, 148, 340)}
 

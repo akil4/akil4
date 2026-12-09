@@ -29,7 +29,16 @@ export async function runUpdate({
   const configPath = path.join(rootDir, 'profile.json');
   const cachePath = path.join(rootDir, 'data', 'telemetry-cache.json');
   const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
-  const cached = (await readJsonIfExists(cachePath)) || config.defaults;
+  const rawCache = await readJsonIfExists(cachePath);
+  const cachePatch =
+    rawCache && typeof rawCache === 'object' && !Array.isArray(rawCache) ? rawCache : {};
+  const cached = mergeTelemetry(
+    config.defaults,
+    cachePatch,
+    typeof cachePatch.updatedAt === 'string' && cachePatch.updatedAt.trim()
+      ? cachePatch.updatedAt.trim()
+      : config.defaults.updatedAt
+  );
 
   const partial = await fetchAllTelemetry(config, { fetchFn, token });
   const updatedAt = nowDate.toISOString().slice(0, 10);

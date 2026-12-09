@@ -165,3 +165,88 @@ test('runUpdate respects dryRun and writes SVGs and cache only when dryRun is fa
     await fs.rm(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('renderTelemetrySvg avoids double-escaping, clamps long top stack and reading text, and guards missing fields', () => {
+  const svg = renderTelemetrySvg(
+    {
+      ...sampleConfig,
+      currentlyReading: 'The Extremely Long Ascetic Philosophy Anthology Volume Twelve',
+      quotes: [
+        {
+          text: 'Detachment from every unnecessary possession frees the mind completely from restless attachment across every waking hour of life.',
+          author: 'Ancient Thinker & Sage <Test>',
+        },
+      ],
+    },
+    {
+      contributions12m: 357,
+      publicRepos: undefined,
+      totalStars: undefined,
+      topLanguages: [
+        { name: 'Jupyter Notebook & ML', pct: 40 },
+        { name: 'Objective-C++ <Legacy>', pct: 35 },
+        { name: 'CoffeeScript', pct: 25 },
+      ],
+      npmLastMonth: 20,
+      openVsxDownloads: 70,
+      openVsxVersion: '1.0&<beta>',
+      lichessRapid: undefined,
+      chesscomRapid: null,
+      updatedAt: '2026-12-09',
+    },
+    new Date('2026-12-09T00:00:00Z')
+  );
+
+  assert.ok(svg.includes('1.0&amp;&lt;beta&gt;'));
+  assert.equal(svg.includes('1.0&amp;amp;'), false);
+  assert.equal(/\b(NaN|undefined|null)\b/.test(svg), false);
+
+  const stackMatch = svg.match(/data-stack-summary="1"[^>]*>([^<]+)<\/text>/);
+  assert.ok(stackMatch, 'expected data-stack-summary attribute on top stack text');
+  const unescapedStack = stackMatch[1]
+    .replaceAll('&amp;', '&')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>');
+  assert.ok(unescapedStack.length <= 44, `stack summary too long: ${unescapedStack.length}`);
+
+  const readingMatch = svg.match(/reading:\s*([^<]+)<\/text>/);
+  assert.ok(readingMatch && readingMatch[1].endsWith('...'));
+  assert.ok(readingMatch[1].length <= 34);
+
+  const quoteMatch = svg.match(/data-quote-line="1"[^>]*>([^<]+)<\/text>/);
+  assert.ok(quoteMatch && quoteMatch[1].includes('...'));
+});
+
+test('runUpdate backfills config.defaults when telemetry-cache.json is empty or corrupt', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'akil4-corrupt-cache-'));
+  try {
+    await fs.mkdir(path.join(tmpDir, 'data'), { recursive: true });
+    await fs.writeFile(path.join(tmpDir, 'profile.json'), JSON.stringify(sampleConfig));
+    await fs.writeFile(path.join(tmpDir, 'data', 'telemetry-cache.json'), JSON.stringify({ publicRepos: 9 }));
+
+    const failingFetch = async () => new Response('down', { status: 503 });
+
+    const resPartial = await runUpdate({
+      rootDir: tmpDir,
+      dryRun: true,
+      fetchFn: failingFetch,
+      nowDate: new Date('2026-12-09T00:00:00Z'),
+    });
+    assert.equal(resPartial.telemetry.publicRepos, 9);
+    assert.equal(resPartial.telemetry.lichessRapid, 1328);
+    assert.equal(resPartial.telemetry.chesscomRapid, 632);
+    assert.equal(/\b(NaN|undefined)\b/.test(resPartial.telemetrySvg), false);
+
+    await fs.writeFile(path.join(tmpDir, 'data', 'telemetry-cache.json'), '{not-valid-json');
+    const resCorrupt = await runUpdate({
+      rootDir: tmpDir,
+      dryRun: true,
+      fetchFn: failingFetch,
+      nowDate: new Date('2026-12-09T00:00:00Z'),
+    });
+    assert.equal(resCorrupt.telemetry.publicRepos, 7);
+    assert.equal(resCorrupt.telemetry.npmLastMonth, 20);
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
