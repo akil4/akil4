@@ -10,14 +10,14 @@
   <text x="144" y="72" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">npm 20/mo · openvsx 90 (v1.0.1)</text>
 
   <text x="28" y="100" fill="#737373" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">github (12m)</text>
-  <text x="144" y="100" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">357 contributions · 7 repos · 4 stars</text>
+  <text x="144" y="100" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">364 contributions · 8 repos · 4 stars</text>
 
   <text x="28" y="128" fill="#737373" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">top stack</text>
-  <text data-stack-summary="1" x="144" y="128" fill="#D4D4D4" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">TypeScript 37% · JavaScript 36% · Python 27%</text>
+  <text data-stack-summary="1" x="144" y="128" fill="#D4D4D4" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">JavaScript 42% · TypeScript 34% · Python 24%</text>
 
-  <rect data-lang-bar="TypeScript" x="28" y="148" width="126" height="6" fill="#E10600" />
-  <rect data-lang-bar="JavaScript" x="154" y="148" width="122" height="6" fill="#A3A3A3" />
-  <rect data-lang-bar="Python" x="276" y="148" width="92" height="6" fill="#3F3F46" />
+  <rect data-lang-bar="JavaScript" x="28" y="148" width="143" height="6" fill="#E10600" />
+  <rect data-lang-bar="TypeScript" x="171" y="148" width="116" height="6" fill="#A3A3A3" />
+  <rect data-lang-bar="Python" x="287" y="148" width="81" height="6" fill="#3F3F46" />
 
   <text x="28" y="214" fill="#525252" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" letter-spacing="1.1">UPDATED DAILY VIA GITHUB ACTIONS · 2026-12-09 UTC</text>
 

@@ -1,19 +1,19 @@
 {
-  "contributions12m": 357,
-  "publicRepos": 7,
+  "contributions12m": 364,
+  "publicRepos": 8,
   "totalStars": 4,
   "topLanguages": [
     {
-      "name": "TypeScript",
-      "pct": 37
+      "name": "JavaScript",
+      "pct": 42
     },
     {
-      "name": "JavaScript",
-      "pct": 36
+      "name": "TypeScript",
+      "pct": 34
     },
     {
       "name": "Python",
-      "pct": 27
+      "pct": 24
     }
   ],
   "npmLastMonth": 20,
