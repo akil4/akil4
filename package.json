@@ -1,0 +1,13 @@
+{
+  "name": "akil4",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "update": "node scripts/update-profile.mjs"
+  }
+}
