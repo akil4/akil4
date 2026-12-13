@@ -1,5 +1,5 @@
 {
-  "contributions12m": 367,
+  "contributions12m": 356,
   "publicRepos": 8,
   "totalStars": 4,
   "topLanguages": [
@@ -16,10 +16,10 @@
       "pct": 24
     }
   ],
-  "npmLastMonth": 21,
-  "openVsxDownloads": 135,
+  "npmLastMonth": 22,
+  "openVsxDownloads": 143,
   "openVsxVersion": "1.0.1",
   "lichessRapid": 1328,
   "chesscomRapid": 632,
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-13"
 }
