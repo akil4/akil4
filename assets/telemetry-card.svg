@@ -10,7 +10,7 @@
   <text x="144" y="72" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">npm 21/mo · openvsx 146 (v1.0.1)</text>
 
   <text x="28" y="100" fill="#737373" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">github (12m)</text>
-  <text x="144" y="100" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">357 contributions · 8 repos · 4 stars</text>
+  <text x="144" y="100" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">359 contributions · 8 repos · 4 stars</text>
 
   <text x="28" y="128" fill="#737373" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">top stack</text>
   <text data-stack-summary="1" x="144" y="128" fill="#D4D4D4" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">TypeScript 37% · JavaScript 36% · Python 27%</text>
