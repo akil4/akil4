@@ -50,14 +50,14 @@ const sampleConfig = {
   },
 };
 
-test('renderHeroSvg outputs Pit-Wall 840x160 SVG without external fonts or unescaped chars', () => {
+test('renderHeroSvg outputs Pit-Wall 780x156 SVG without external fonts or unescaped chars', () => {
   const svg = renderHeroSvg({
     ...sampleConfig,
     stackLine: 'TypeScript & C++ <Core>',
   });
 
   assert.match(svg, /^<svg\b/);
-  assert.ok(svg.includes('viewBox="0 0 840 160"'));
+  assert.ok(svg.includes('viewBox="0 0 780 156"'));
   assert.ok(svg.includes('#080808'));
   assert.ok(svg.includes('#E10600'));
   assert.ok(svg.includes('AKIL S'));
@@ -78,13 +78,14 @@ test('renderTelemetrySvg renders live telemetry, proportional bars, and daily qu
   );
 
   assert.match(svg, /^<svg\b/);
-  assert.ok(svg.includes('viewBox="0 0 840 240"'));
+  assert.ok(svg.includes('viewBox="0 0 780 244"'));
   assert.ok(svg.includes('npm 20/mo'));
   assert.ok(svg.includes('openvsx 70 (v1.0.1)'));
   assert.ok(svg.includes('357 contributions'));
-  assert.ok(svg.includes('7 repos'));
-  assert.ok(svg.includes('lichess 1328'));
-  assert.ok(svg.includes('chess.com 632'));
+  assert.ok(svg.includes('7 public repos'));
+  assert.ok(svg.includes('lichess 1328 rapid'));
+  assert.equal(svg.includes('stars'), false);
+  assert.equal(svg.includes('chess.com'), false);
   assert.ok(svg.includes('MotoGP (#63 / #37) · ApexClean'));
   assert.ok(svg.includes('29&quot; MTB · climbing · running'));
   assert.ok(svg.includes('2026-12-09 UTC'));
@@ -94,7 +95,7 @@ test('renderTelemetrySvg renders live telemetry, proportional bars, and daily qu
   );
   assert.equal(barWidths.length, 3);
   const sumWidth = barWidths.reduce((a, b) => a + b, 0);
-  assert.equal(sumWidth, 340);
+  assert.equal(sumWidth, 380);
 
   const quoteLines = [...svg.matchAll(/data-quote-line="\d+"/g)];
   assert.ok(quoteLines.length >= 1 && quoteLines.length <= 2);
