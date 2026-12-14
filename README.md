@@ -23,8 +23,4 @@ I build fast, offline-first tools and clean interfaces—questioning defaults, s
 - **[Match 3 Engine](https://github.com/akil4/playground/tree/main/match3)** — `C` · `Raylib` · `2D Grids`  
   From-scratch 2D puzzle game loop, input handling, and grid matrix transforms written in plain C.
 
-### In Rotation
-
-**Languages:** `TypeScript` · `JavaScript` · `Python` · `C` · `Java`  
-**Web & Tooling:** `React` · `Next.js` · `Node.js` · `Tailwind CSS` · `VS Code API` · `Linux / Hyprland` · `Vitest` · `pytest` · `node:test` · `Ruff` · `GitHub Actions`
 
