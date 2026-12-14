@@ -67,6 +67,7 @@ test('renderHeroSvg outputs Pit-Wall 840x160 SVG without external fonts or unesc
   assert.equal(/\b(NaN|undefined)\b/.test(svg), false);
   assert.ok(svg.includes('fill="#858585"'));
   assert.equal(svg.includes('fill="#525252"'), false);
+  assert.ok(svg.includes('NO BLOAT · FIRST PRINCIPLES · CHENNAI'));
 });
 
 test('renderTelemetrySvg renders live telemetry, proportional bars, and daily quote', () => {
@@ -84,8 +85,8 @@ test('renderTelemetrySvg renders live telemetry, proportional bars, and daily qu
   assert.ok(svg.includes('7 repos'));
   assert.ok(svg.includes('lichess 1328'));
   assert.ok(svg.includes('chess.com 632'));
-  assert.ok(svg.includes('MotoGP telemetry (ApexClean)'));
-  assert.ok(svg.includes('cycling · climbing'));
+  assert.ok(svg.includes('MotoGP (#63 / #37) · ApexClean'));
+  assert.ok(svg.includes('29&quot; MTB · climbing · running'));
   assert.ok(svg.includes('2026-12-09 UTC'));
 
   const barWidths = [...svg.matchAll(/data-lang-bar="[^"]+"\s+x="\d+"\s+y="\d+"\s+width="(\d+)"/g)].map(

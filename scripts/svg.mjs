@@ -46,7 +46,7 @@ export function renderHeroSvg(config) {
   <text x="28" y="112" fill="#A3A3A3" font-family='${MONO_FONT}' font-size="12">${stackLine}</text>
 
   <line x1="28" y1="126" x2="812" y2="126" stroke="#181818" stroke-width="1" />
-  <text x="28" y="144" fill="#858585" font-family='${MONO_FONT}' font-size="10" letter-spacing="1.2">PIT-WALL TELEMETRY · CHENNAI / REMOTE</text>
+  <text x="28" y="144" fill="#858585" font-family='${MONO_FONT}' font-size="10" letter-spacing="1.2">NO BLOAT · FIRST PRINCIPLES · CHENNAI</text>
   <text x="812" y="144" fill="#858585" font-family='${MONO_FONT}' font-size="10" letter-spacing="1.2" text-anchor="end">${coordinates}</text>
 </svg>
 `;
@@ -168,10 +168,10 @@ export function renderTelemetrySvg(config, telemetry, nowDate = new Date()) {
   <text x="548" y="72" fill="#FAFAFA" font-family='${MONO_FONT}' font-size="11">${escapeXml(chessLine)}</text>
 
   <text x="490" y="100" fill="#737373" font-family='${MONO_FONT}' font-size="11">track</text>
-  <text x="548" y="100" fill="#D4D4D4" font-family='${MONO_FONT}' font-size="11">MotoGP telemetry (ApexClean)</text>
+  <text x="548" y="100" fill="#D4D4D4" font-family='${MONO_FONT}' font-size="11">MotoGP (#63 / #37) · ApexClean</text>
 
   <text x="490" y="128" fill="#737373" font-family='${MONO_FONT}' font-size="11">move</text>
-  <text x="548" y="128" fill="#D4D4D4" font-family='${MONO_FONT}' font-size="11">cycling · climbing</text>
+  <text x="548" y="128" fill="#D4D4D4" font-family='${MONO_FONT}' font-size="11">${escapeXml('29" MTB · climbing · running')}</text>
 
   <line x1="490" y1="148" x2="812" y2="148" stroke="#1C1C1C" stroke-width="1" />
 
