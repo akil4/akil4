@@ -20,7 +20,5 @@ I build fast, offline-first tools and clean interfaces—questioning defaults, s
   Fluid-responsive studio showcase built with Utopia `clamp()` typography (`360px–1440px`), Lenis smooth scrolling, and MotoGP livery color themes (`Desmosedici Red`, `RC16 Orange`, `VR46 Neon`).
 - **[Famree](https://github.com/akil4/tree)** — `JavaScript` · `SheetJS` · `node:test` · [Live App](https://akil4.github.io/tree/)  
   Zero-backend genealogy tree and kinship solver—parses CSV/XLSX spreadsheets (`up to 5 MB / 20k rows`) in the browser and resolves relationships via upward BFS Lowest Common Ancestor (`23` unit tests across 5 `node --test` suites).
-- **[Match 3 Engine](https://github.com/akil4/playground/tree/main/match3)** — `C` · `Raylib` · `2D Grids`  
+- **[Match 3 Engine](https://github.com/akil4/playground/tree/master/match3)** — `C` · `Raylib` · `2D Grids`  
   From-scratch 2D puzzle game loop, input handling, and grid matrix transforms written in plain C.
-
-
