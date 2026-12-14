@@ -28,8 +28,3 @@ I build fast, offline-first tools and clean interfaces—questioning defaults, s
 **Languages:** `TypeScript` · `JavaScript` · `Python` · `C` · `Java`  
 **Web & Tooling:** `React` · `Next.js` · `Node.js` · `Tailwind CSS` · `VS Code API` · `Linux / Hyprland` · `Vitest` · `pytest` · `node:test` · `Ruff` · `GitHub Actions`
 
-### Off the Keyboard
-
-- **Ownership & anti-bloat:** Running Arch Linux (`Hyprland` / `Wayland`), browsing in `LibreWolf`, debloating Android over `ADB`, and keeping tools small enough to inspect end-to-end.
-- **Track, trails & board:** Dissecting MotoGP race craft (`#63` Pecco · `#37` Acosta), wrenching on my 29" MTB, road running, climbing, and playing rapid chess ([Lichess](https://lichess.org/@/akil4) · [Chess.com](https://www.chess.com/member/daikdiil)).
-- **Books, cinema & night skies:** Reading thinkers who walked away from everything unnecessary (Buddha, Mahavira, Diogenes, Thiruvalluvar, Vallalar), grounded Tamil cinema (*Virumaandi*, *Vada Chennai*), and stories chasing truth against dogma, extreme freedom, quiet love, and peace (*Orb: On the Movements of the Earth*, *Vinland Saga*, *Attack on Titan*, *Peaky Blinders*)—plus going with the flow and watching meteor showers when the sky clears.
