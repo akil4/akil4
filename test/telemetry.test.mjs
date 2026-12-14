@@ -279,3 +279,54 @@ test('fetchAllTelemetry handles HTTP 200 malformed payloads, invalid types, and 
   assert.equal(partial.lichessRapid, undefined);
   assert.equal(partial.chesscomRapid, undefined);
 });
+
+test('fetchAllTelemetry excludes the profile repo itself from topLanguages while counting publicRepos', async () => {
+  const seenUrls = [];
+  const fakeFetch = async (url) => {
+    seenUrls.push(url);
+    if (url.includes('/contributions')) return new Response('<span>356 contributions in the last year</span>');
+    if (url.includes('/users/akil4/repos')) {
+      return Response.json([
+        {
+          name: 'akil4',
+          fork: false,
+          stargazers_count: 1,
+          languages_url: 'https://api.github.com/repos/akil4/akil4/languages',
+        },
+        {
+          name: 'conventionalize',
+          fork: false,
+          stargazers_count: 4,
+          languages_url: 'https://api.github.com/repos/akil4/conventionalize/languages',
+        },
+      ]);
+    }
+    if (url.includes('/repos/akil4/akil4/languages')) {
+      return Response.json({ JavaScript: 99999 });
+    }
+    if (url.includes('/repos/akil4/conventionalize/languages')) {
+      return Response.json({ TypeScript: 800, Python: 200 });
+    }
+    return new Response('{}', { status: 404 });
+  };
+
+  const partial = await fetchAllTelemetry(
+    {
+      username: 'akil4',
+      handles: { lichess: 'akil4', chesscom: 'daikdiil' },
+      packages: { npm: 'conventionalize', openVsxNamespace: 'akil4', openVsxExtension: 'conventionalize-vscode' },
+    },
+    { fetchFn: fakeFetch }
+  );
+
+  assert.equal(partial.publicRepos, 2);
+  assert.equal(partial.totalStars, 5);
+  assert.deepEqual(partial.topLanguages, [
+    { name: 'TypeScript', pct: 80 },
+    { name: 'Python', pct: 20 },
+  ]);
+  assert.equal(
+    seenUrls.some((u) => u.includes('/repos/akil4/akil4/languages')),
+    false
+  );
+});

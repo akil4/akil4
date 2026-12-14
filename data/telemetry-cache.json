@@ -4,22 +4,22 @@
   "totalStars": 4,
   "topLanguages": [
     {
-      "name": "JavaScript",
-      "pct": 42
+      "name": "TypeScript",
+      "pct": 37
     },
     {
-      "name": "TypeScript",
-      "pct": 34
+      "name": "JavaScript",
+      "pct": 36
     },
     {
       "name": "Python",
-      "pct": 24
+      "pct": 27
     }
   ],
   "npmLastMonth": 22,
-  "openVsxDownloads": 143,
+  "openVsxDownloads": 146,
   "openVsxVersion": "1.0.1",
   "lichessRapid": 1328,
   "chesscomRapid": 632,
-  "updatedAt": "2026-12-13"
+  "updatedAt": "2026-12-14"
 }

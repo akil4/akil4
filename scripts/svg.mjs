@@ -46,8 +46,8 @@ export function renderHeroSvg(config) {
   <text x="28" y="112" fill="#A3A3A3" font-family='${MONO_FONT}' font-size="12">${stackLine}</text>
 
   <line x1="28" y1="126" x2="812" y2="126" stroke="#181818" stroke-width="1" />
-  <text x="28" y="144" fill="#525252" font-family='${MONO_FONT}' font-size="10" letter-spacing="1.2">PIT-WALL TELEMETRY · CHENNAI / REMOTE</text>
-  <text x="812" y="144" fill="#525252" font-family='${MONO_FONT}' font-size="10" letter-spacing="1.2" text-anchor="end">${coordinates}</text>
+  <text x="28" y="144" fill="#858585" font-family='${MONO_FONT}' font-size="10" letter-spacing="1.2">PIT-WALL TELEMETRY · CHENNAI / REMOTE</text>
+  <text x="812" y="144" fill="#858585" font-family='${MONO_FONT}' font-size="10" letter-spacing="1.2" text-anchor="end">${coordinates}</text>
 </svg>
 `;
 }
@@ -95,7 +95,7 @@ function renderReadingBlock(config, nowDate) {
     }
     if (quote.author) {
       parts.push(
-        `<text x="490" y="214" fill="#525252" font-family='${MONO_FONT}' font-size="10">— ${escapeXml(quote.author)}</text>`
+        `<text x="490" y="214" fill="#858585" font-family='${MONO_FONT}' font-size="10">— ${escapeXml(quote.author)}</text>`
       );
     }
     return parts.join('\n  ');
@@ -110,7 +110,7 @@ function renderReadingBlock(config, nowDate) {
 
   if (quote.author) {
     quoteTexts.push(
-      `<text x="490" y="214" fill="#525252" font-family='${MONO_FONT}' font-size="10">— ${escapeXml(quote.author)}</text>`
+      `<text x="490" y="214" fill="#858585" font-family='${MONO_FONT}' font-size="10">— ${escapeXml(quote.author)}</text>`
     );
   }
   return quoteTexts.join('\n  ');
@@ -159,7 +159,7 @@ export function renderTelemetrySvg(config, telemetry, nowDate = new Date()) {
 
   ${buildLanguageBarRects(telemetry.topLanguages, 28, 148, 340)}
 
-  <text x="28" y="214" fill="#525252" font-family='${MONO_FONT}' font-size="10" letter-spacing="1.1">UPDATED DAILY VIA GITHUB ACTIONS · ${updatedAt} UTC</text>
+  <text x="28" y="214" fill="#858585" font-family='${MONO_FONT}' font-size="10" letter-spacing="1.1">UPDATED DAILY VIA GITHUB ACTIONS · ${updatedAt} UTC</text>
 
   <!-- Right Column: Off the Clock -->
   <text x="490" y="38" fill="#E10600" font-family='${MONO_FONT}' font-size="11" font-weight="700" letter-spacing="1.6">// OFF_THE_CLOCK</text>

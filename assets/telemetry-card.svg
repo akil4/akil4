@@ -7,19 +7,19 @@
   <text x="28" y="38" fill="#E10600" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="700" letter-spacing="1.6">LIVE TELEMETRY</text>
 
   <text x="28" y="72" fill="#737373" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">conventionalize</text>
-  <text x="144" y="72" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">npm 22/mo · openvsx 143 (v1.0.1)</text>
+  <text x="144" y="72" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">npm 22/mo · openvsx 146 (v1.0.1)</text>
 
   <text x="28" y="100" fill="#737373" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">github (12m)</text>
   <text x="144" y="100" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">356 contributions · 8 repos · 4 stars</text>
 
   <text x="28" y="128" fill="#737373" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">top stack</text>
-  <text data-stack-summary="1" x="144" y="128" fill="#D4D4D4" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">JavaScript 42% · TypeScript 34% · Python 24%</text>
+  <text data-stack-summary="1" x="144" y="128" fill="#D4D4D4" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11">TypeScript 37% · JavaScript 36% · Python 27%</text>
 
-  <rect data-lang-bar="JavaScript" x="28" y="148" width="143" height="6" fill="#E10600" />
-  <rect data-lang-bar="TypeScript" x="171" y="148" width="116" height="6" fill="#A3A3A3" />
-  <rect data-lang-bar="Python" x="287" y="148" width="81" height="6" fill="#3F3F46" />
+  <rect data-lang-bar="TypeScript" x="28" y="148" width="126" height="6" fill="#E10600" />
+  <rect data-lang-bar="JavaScript" x="154" y="148" width="122" height="6" fill="#A3A3A3" />
+  <rect data-lang-bar="Python" x="276" y="148" width="92" height="6" fill="#3F3F46" />
 
-  <text x="28" y="214" fill="#525252" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" letter-spacing="1.1">UPDATED DAILY VIA GITHUB ACTIONS · 2026-12-13 UTC</text>
+  <text x="28" y="214" fill="#858585" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" letter-spacing="1.1">UPDATED DAILY VIA GITHUB ACTIONS · 2026-12-14 UTC</text>
 
   <!-- Right Column: Off the Clock -->
   <text x="490" y="38" fill="#E10600" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="700" letter-spacing="1.6">// OFF_THE_CLOCK</text>
@@ -35,7 +35,7 @@
 
   <line x1="490" y1="148" x2="812" y2="148" stroke="#1C1C1C" stroke-width="1" />
 
-  <text data-quote-line="1" x="490" y="172" fill="#A3A3A3" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11" font-style="italic">&quot;The fault lies not in possessions</text>
-  <text data-quote-line="2" x="490" y="190" fill="#A3A3A3" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11" font-style="italic">themselves, but in the attachment to them.&quot;</text>
-  <text x="490" y="214" fill="#525252" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10">— Mahavira</text>
+  <text data-quote-line="1" x="490" y="172" fill="#A3A3A3" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11" font-style="italic">&quot;It is the privilege of the gods to want</text>
+  <text data-quote-line="2" x="490" y="190" fill="#A3A3A3" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11" font-style="italic">nothing, and of godlike men to want little.&quot;</text>
+  <text x="490" y="214" fill="#858585" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10">— Diogenes</text>
 </svg>

@@ -65,6 +65,8 @@ test('renderHeroSvg outputs Pit-Wall 840x160 SVG without external fonts or unesc
   assert.ok(svg.includes('TypeScript &amp; C++ &lt;Core&gt;'));
   assert.equal(svg.includes('@import'), false);
   assert.equal(/\b(NaN|undefined)\b/.test(svg), false);
+  assert.ok(svg.includes('fill="#858585"'));
+  assert.equal(svg.includes('fill="#525252"'), false);
 });
 
 test('renderTelemetrySvg renders live telemetry, proportional bars, and daily quote', () => {
@@ -96,6 +98,8 @@ test('renderTelemetrySvg renders live telemetry, proportional bars, and daily qu
   const quoteLines = [...svg.matchAll(/data-quote-line="\d+"/g)];
   assert.ok(quoteLines.length >= 1 && quoteLines.length <= 2);
   assert.equal(/\b(NaN|undefined)\b/.test(svg), false);
+  assert.ok(svg.includes('fill="#858585"'));
+  assert.equal(svg.includes('fill="#525252"'), false);
 });
 
 test('renderTelemetrySvg escapes currentlyReading XML characters safely', () => {

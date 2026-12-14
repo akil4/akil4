@@ -2,20 +2,22 @@
 
 [Portfolio](https://akil4.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/akil4/) · [Resume (PDF)](https://akil4.vercel.app/resume.pdf) · [Email](mailto:akils4388@gmail.com)
 
-2026 Computer Science graduate in Chennai building full-stack web applications and developer tools with TypeScript, React, Next.js, Node.js, and Python. Open to entry-level Full-Stack Developer roles (Chennai / remote).
+2026 Computer Science graduate in Chennai building full-stack web applications and developer tools with TypeScript, React, Next.js, Node.js, Python, and SQL. Open to entry-level Full-Stack Developer roles (Chennai / remote).
 
 <img src="./assets/telemetry-card.svg" alt="Live engineering and off-the-clock telemetry" width="100%" />
 
-<sub>Sources: [npm](https://www.npmjs.com/package/conventionalize) · [Open VSX](https://open-vsx.org/extension/akil4/conventionalize-vscode) · [Lichess](https://lichess.org/@/akil4) · [Chess.com](https://www.chess.com/member/daikdiil)</sub>
+<sub>Sources: [npm](https://www.npmjs.com/package/conventionalize) · [VS Code](https://marketplace.visualstudio.com/items?itemName=akil4.conventionalize-vscode) · [Open VSX](https://open-vsx.org/extension/akil4/conventionalize-vscode) · [Lichess](https://lichess.org/@/akil4) · [Chess.com](https://www.chess.com/member/daikdiil)</sub>
 
 ### Featured Work
 
-| Project | What it does | Stack & Proof | Links |
-| :--- | :--- | :--- | :--- |
-| **Conventionalize** | Monorepo (`@conventionalize/core`, CLI, VS Code extension) inferring Conventional Commits from staged git diffs via offline heuristics or Copilot / Gemini / OpenAI. | TypeScript, Node.js, VS Code API, Vitest (7 suites), GitHub Actions | [Source](https://github.com/akil4/conventionalize) · [npm](https://www.npmjs.com/package/conventionalize) · [Open VSX](https://open-vsx.org/extension/akil4/conventionalize-vscode) |
-| **ApexClean** | Motorsport telemetry and schedule hub with MotoGP championship standings, race calendars, and a CSS-variable light/dark 3D card system. | React 19, Vite, responsive CSS design system | [Live Site](https://apexclean.vercel.app/) *(private source)* |
-| **WIN Design Agency** | Digital design studio homepage featuring Utopia fluid typography, Lenis smooth scroll, and live MotoGP livery palettes (`Desmosedici Red`, `RC16 Orange`, `VR46 Neon`). | Next.js 16, React 19, TypeScript, Tailwind CSS, Lenis | [Source](https://github.com/akil4/win-design-agency) · [Live Demo](https://win-design-agency.vercel.app/) |
-| **Famree** | Zero-backend genealogical relationship finder and 2D lineage tree visualizer parsing uploaded spreadsheets in-browser via an LCA kinship graph solver. | JavaScript, HTML/CSS, `kinship.js`, `node --test` (5 suites), GitHub Pages | [Source](https://github.com/akil4/tree) · [Live App](https://akil4.github.io/tree/) |
+- **[Conventionalize](https://github.com/akil4/conventionalize)** — `TypeScript` · `Node.js` · `VS Code API` · `Vitest` · [npm](https://www.npmjs.com/package/conventionalize) · [VS Code](https://marketplace.visualstudio.com/items?itemName=akil4.conventionalize-vscode) · [Open VSX](https://open-vsx.org/extension/akil4/conventionalize-vscode)  
+  Monorepo (`@conventionalize/core`, CLI, VS Code extension) inferring Conventional Commits from staged git diffs via offline heuristics or Copilot / Gemini / OpenAI (7 Vitest suites, GitHub Actions CI).
+- **[ApexClean](https://apexclean.vercel.app/)** — `React 19` · `Vite` · `CSS Variables` *(private source)*  
+  Motorsport telemetry and schedule hub with MotoGP championship standings, race calendars, and a responsive light/dark 3D card system.
+- **[WIN Design Agency](https://github.com/akil4/win-design-agency)** — `Next.js 16` · `React 19` · `TypeScript` · `Tailwind CSS` · `Lenis` · [Live Demo](https://win-design-agency.vercel.app/)  
+  Digital design studio homepage featuring Utopia fluid typography, Lenis smooth scroll, and live MotoGP livery palettes (`Desmosedici Red`, `RC16 Orange`, `VR46 Neon`).
+- **[Famree](https://github.com/akil4/tree)** — `JavaScript` · `HTML/CSS` · `node:test` · [Live App](https://akil4.github.io/tree/)  
+  Zero-backend genealogical relationship finder and 2D lineage tree visualizer parsing uploaded spreadsheets in-browser via an LCA kinship graph solver (`kinship.js`, 5 test suites, GitHub Pages).
 
 ### In the Lab & Systems
 

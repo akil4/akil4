@@ -269,9 +269,15 @@ export async function fetchAllTelemetry(config, { fetchFn = fetch, token = '' } 
       0
     );
 
+    const profileRepo = String(config.username || '').toLowerCase();
     const languageMaps = await Promise.all(
       ownedRepos
-        .filter((repo) => typeof repo.languages_url === 'string' && repo.languages_url)
+        .filter(
+          (repo) =>
+            typeof repo.languages_url === 'string' &&
+            repo.languages_url &&
+            String(repo.name || '').toLowerCase() !== profileRepo
+        )
         .map((repo) => fetchJsonOrNull(fetchFn, repo.languages_url, ghHeaders))
     );
     const shares = computeLanguageShares(languageMaps, 3);
