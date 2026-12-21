@@ -1,7 +1,6 @@
 import {
   escapeXml,
   formatCompactNumber,
-  pickDailyQuote,
   wrapLines,
 } from './telemetry.mjs';
 
@@ -16,7 +15,7 @@ const BAR_COLORS = ['#E10600', '#A3A3A3', '#3F3F46'];
  * @returns {string}
  */
 export function renderHeroSvg(config) {
-  const eyebrow = escapeXml(config.eyebrow || 'FULL-STACK DEVELOPER');
+  const eyebrow = escapeXml(config.eyebrow || 'SOFTWARE DEVELOPER');
   const displayName = escapeXml(config.displayName || config.username || 'AKIL S');
   const headlineSuffix = escapeXml(config.headlineSuffix || 'WEB APPS, TOOLS & INTERFACES');
   const stackLine = escapeXml(config.stackLine || '');
@@ -78,49 +77,11 @@ function buildLanguageBarRects(topLanguages, xStart = 24, y = 142, totalWidth = 
     .join('\n  ');
 }
 
-function renderReadingBlock(config, nowDate) {
-  const quote = pickDailyQuote(config.quotes, nowDate);
-  const reading = typeof config.currentlyReading === 'string' ? config.currentlyReading.trim() : '';
-
-  if (reading) {
-    const readingLine = wrapLines(reading, 34, 1)[0] || '';
-    const quoteLine = quote.text ? wrapLines(quote.text, 40, 1)[0] : '';
-    const parts = [
-      `<text x="458" y="172" fill="#D4D4D4" font-family='${MONO_FONT}' font-size="11.5">reading: ${escapeXml(readingLine)}</text>`,
-    ];
-    if (quoteLine) {
-      parts.push(
-        `<text data-quote-line="1" x="458" y="196" fill="#A3A3A3" font-family='${SANS_FONT}' font-size="11.5" font-style="italic">&quot;${escapeXml(quoteLine)}&quot;</text>`
-      );
-    }
-    if (quote.author) {
-      parts.push(
-        `<text x="458" y="218" fill="#858585" font-family='${MONO_FONT}' font-size="10.5">— ${escapeXml(quote.author)}</text>`
-      );
-    }
-    return parts.join('\n  ');
-  }
-
-  const lines = wrapLines(quote.text, 44, 2);
-  const quoteTexts = lines.map((line, index) => {
-    const prefix = index === 0 ? '&quot;' : '';
-    const suffix = index === lines.length - 1 ? '&quot;' : '';
-    return `<text data-quote-line="${index + 1}" x="458" y="${172 + index * 19}" fill="#A3A3A3" font-family='${SANS_FONT}' font-size="12" font-style="italic">${prefix}${escapeXml(line)}${suffix}</text>`;
-  });
-
-  if (quote.author) {
-    quoteTexts.push(
-      `<text x="458" y="218" fill="#858585" font-family='${MONO_FONT}' font-size="10.5">— ${escapeXml(quote.author)}</text>`
-    );
-  }
-  return quoteTexts.join('\n  ');
-}
-
 const safeInt = (value, fallback = 0) =>
   typeof value === 'number' && Number.isFinite(value) ? Math.round(value) : fallback;
 
 /**
- * Render the 780x244 two-column Pit-Wall live telemetry and off-the-clock SVG card.
+ * Render the 780x220 two-column Pit-Wall live telemetry and off-the-clock SVG card.
  * @param {object} config
  * @param {object} telemetry
  * @param {Date} [nowDate=new Date()]
@@ -137,13 +98,14 @@ export function renderTelemetrySvg(config, telemetry, nowDate = new Date()) {
     .map((lang) => `${lang?.name || 'Other'} ${safeInt(lang?.pct)}%`)
     .join(' · ');
   const stackSummary = rawStack ? wrapLines(rawStack, 44, 1)[0] || '' : 'TypeScript 100%';
-  const chessLine = `lichess ${safeInt(telemetry.lichessRapid)} rapid`;
+  const chessLine = `chess.com ${safeInt(telemetry.chesscomRapid)} rapid`;
+  const chessHandle = escapeXml((config.handles?.chesscom || 'daikdiil').toUpperCase());
   const updatedAt = escapeXml(telemetry.updatedAt || nowDate.toISOString().slice(0, 10));
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 244" width="780" height="244" role="img" aria-label="Live telemetry and off-the-clock status">
-  <rect width="780" height="244" fill="#080808" />
-  <rect x="0.5" y="0.5" width="779" height="243" fill="none" stroke="#262626" />
-  <line x1="436" y1="20" x2="436" y2="224" stroke="#1C1C1C" stroke-width="1" />
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 220" width="780" height="220" role="img" aria-label="Live telemetry and off-the-clock status">
+  <rect width="780" height="220" fill="#080808" />
+  <rect x="0.5" y="0.5" width="779" height="219" fill="none" stroke="#262626" />
+  <line x1="436" y1="20" x2="436" y2="202" stroke="#1C1C1C" stroke-width="1" />
 
   <!-- Left Column: Live Telemetry -->
   <text x="24" y="38" fill="#E10600" font-family='${MONO_FONT}' font-size="11.5" font-weight="700" letter-spacing="1.6">LIVE TELEMETRY</text>
@@ -156,9 +118,9 @@ export function renderTelemetrySvg(config, telemetry, nowDate = new Date()) {
 
   <text x="24" y="128" fill="#737373" font-family='${MONO_FONT}' font-size="11.5">top stack</text>
   ${buildLanguageBarRects(telemetry.topLanguages, 24, 142, 380)}
-  <text data-stack-summary="1" x="24" y="172" fill="#D4D4D4" font-family='${MONO_FONT}' font-size="11.5">${escapeXml(stackSummary)}</text>
+  <text data-stack-summary="1" x="24" y="170" fill="#D4D4D4" font-family='${MONO_FONT}' font-size="11.5">${escapeXml(stackSummary)}</text>
 
-  <text x="24" y="218" fill="#858585" font-family='${MONO_FONT}' font-size="10.5" letter-spacing="1.0">UPDATED DAILY VIA GITHUB ACTIONS · ${updatedAt} UTC</text>
+  <text x="24" y="198" fill="#858585" font-family='${MONO_FONT}' font-size="10.5" letter-spacing="1.0">UPDATED DAILY VIA GITHUB ACTIONS · ${updatedAt} UTC</text>
 
   <!-- Right Column: Off the Clock -->
   <text x="458" y="38" fill="#E10600" font-family='${MONO_FONT}' font-size="11.5" font-weight="700" letter-spacing="1.6">// OFF_THE_CLOCK</text>
@@ -166,15 +128,10 @@ export function renderTelemetrySvg(config, telemetry, nowDate = new Date()) {
   <text x="458" y="72" fill="#737373" font-family='${MONO_FONT}' font-size="11.5">chess</text>
   <text x="512" y="72" fill="#FAFAFA" font-family='${MONO_FONT}' font-size="11.5">${escapeXml(chessLine)}</text>
 
-  <text x="458" y="100" fill="#737373" font-family='${MONO_FONT}' font-size="11.5">track</text>
-  <text x="512" y="100" fill="#D4D4D4" font-family='${MONO_FONT}' font-size="11.5">MotoGP (#63 / #37) · ApexClean</text>
+  <text x="458" y="100" fill="#737373" font-family='${MONO_FONT}' font-size="11.5">move</text>
+  <text x="512" y="100" fill="#D4D4D4" font-family='${MONO_FONT}' font-size="11.5">cycling · climbing</text>
 
-  <text x="458" y="128" fill="#737373" font-family='${MONO_FONT}' font-size="11.5">move</text>
-  <text x="512" y="128" fill="#D4D4D4" font-family='${MONO_FONT}' font-size="11.5">${escapeXml('29" MTB · climbing · running')}</text>
-
-  <line x1="458" y1="148" x2="756" y2="148" stroke="#1C1C1C" stroke-width="1" />
-
-  ${renderReadingBlock(config, nowDate)}
+  <text x="458" y="198" fill="#858585" font-family='${MONO_FONT}' font-size="10.5" letter-spacing="1.0">CHESS.COM/MEMBER/${chessHandle}</text>
 </svg>
 `;
 }

@@ -2,12 +2,11 @@
   "username": "akil4",
   "displayName": "AKIL S",
   "locationLabel": "Chennai, India",
-  "eyebrow": "FULL-STACK & DEV TOOLS · CHENNAI",
+  "eyebrow": "SOFTWARE DEVELOPER · CHENNAI",
   "headlineSuffix": "WEB APPS, TOOLS & INTERFACES",
-  "stackLine": "offline-first tools · interfaces · systems in TS & Python",
-  "coordinatesLabel": "SEC-01 · 13.08°N · #63/#37",
+  "stackLine": "web apps · Python data pipelines · dev tools in TS & Python",
+  "coordinatesLabel": "SEC-01 · 13.08°N",
   "handles": {
-    "lichess": "akil4",
     "chesscom": "daikdiil"
   },
   "packages": {
@@ -15,43 +14,19 @@
     "openVsxNamespace": "akil4",
     "openVsxExtension": "conventionalize-vscode"
   },
-  "currentlyReading": "",
-  "quotes": [
-    {
-      "text": "Happy indeed we live, we who possess nothing.",
-      "author": "Dhammapada 200"
-    },
-    {
-      "text": "The fault lies not in possessions themselves, but in the attachment to them.",
-      "author": "Mahavira"
-    },
-    {
-      "text": "It is the privilege of the gods to want nothing, and of godlike men to want little.",
-      "author": "Diogenes"
-    },
-    {
-      "text": "From whatever one detaches, from that one has no pain.",
-      "author": "Thirukkural 341"
-    },
-    {
-      "text": "Compassion to living beings is the true path of virtue.",
-      "author": "Vallalar"
-    }
-  ],
   "defaults": {
-    "contributions12m": 357,
-    "publicRepos": 7,
-    "totalStars": 4,
+    "contributions12m": 364,
+    "publicRepos": 9,
+    "totalStars": 3,
     "topLanguages": [
-      { "name": "TypeScript", "pct": 37 },
-      { "name": "JavaScript", "pct": 36 },
-      { "name": "Python", "pct": 27 }
+      { "name": "TypeScript", "pct": 43 },
+      { "name": "Python", "pct": 33 },
+      { "name": "JavaScript", "pct": 24 }
     ],
-    "npmLastMonth": 20,
-    "openVsxDownloads": 70,
-    "openVsxVersion": "1.0.1",
-    "lichessRapid": 1328,
+    "npmLastMonth": 30,
+    "openVsxDownloads": 404,
+    "openVsxVersion": "1.1.1",
     "chesscomRapid": 632,
-    "updatedAt": "2026-12-08"
+    "updatedAt": "2026-12-21"
   }
 }

@@ -70,6 +70,6 @@ if (isEntrypoint) {
     `${dryRun ? '[dry-run] ' : ''}Updated telemetry (${result.telemetry.updatedAt}): ` +
       `commits/contribs=${result.telemetry.contributions12m}, repos=${result.telemetry.publicRepos}, ` +
       `npm=${result.telemetry.npmLastMonth}, openvsx=${result.telemetry.openVsxDownloads}, ` +
-      `lichess=${result.telemetry.lichessRapid}, chesscom=${result.telemetry.chesscomRapid}`
+      `chesscom=${result.telemetry.chesscomRapid}`
   );
 }

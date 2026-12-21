@@ -235,8 +235,8 @@ export async function fetchAllTelemetry(config, { fetchFn = fetch, token = '' } 
   const npmPkg = encodeURIComponent(config.packages.npm);
   const ovsxNs = encodeURIComponent(config.packages.openVsxNamespace);
   const ovsxExt = encodeURIComponent(config.packages.openVsxExtension);
-  const lichessUser = encodeURIComponent(config.handles.lichess);
-  const chesscomUser = encodeURIComponent(config.handles.chesscom);
+  const lichessUser = config.handles?.lichess ? encodeURIComponent(config.handles.lichess) : '';
+  const chesscomUser = config.handles?.chesscom ? encodeURIComponent(config.handles.chesscom) : '';
 
   const [contribRes, reposRes, npmRes, ovsxRes, lichessRes, chesscomRes] =
     await Promise.allSettled([
@@ -250,8 +250,12 @@ export async function fetchAllTelemetry(config, { fetchFn = fetch, token = '' } 
       ),
       fetchJsonOrNull(fetchFn, `https://api.npmjs.org/downloads/point/last-month/${npmPkg}`),
       fetchJsonOrNull(fetchFn, `https://open-vsx.org/api/${ovsxNs}/${ovsxExt}`),
-      fetchJsonOrNull(fetchFn, `https://lichess.org/api/user/${lichessUser}`),
-      fetchJsonOrNull(fetchFn, `https://api.chess.com/pub/player/${chesscomUser}/stats`, chessHeaders),
+      lichessUser
+        ? fetchJsonOrNull(fetchFn, `https://lichess.org/api/user/${lichessUser}`)
+        : Promise.resolve(null),
+      chesscomUser
+        ? fetchJsonOrNull(fetchFn, `https://api.chess.com/pub/player/${chesscomUser}/stats`, chessHeaders)
+        : Promise.resolve(null),
     ]);
 
   const partial = {};
