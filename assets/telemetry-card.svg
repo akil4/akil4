@@ -7,18 +7,18 @@
   <text x="24" y="38" fill="#E10600" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5" font-weight="700" letter-spacing="1.6">LIVE TELEMETRY</text>
 
   <text x="24" y="72" fill="#737373" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5">conventionalize</text>
-  <text x="138" y="72" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5">npm 30/mo · openvsx 404 (v1.1.1)</text>
+  <text x="138" y="72" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5">npm 30/mo · openvsx 417 (v1.1.1)</text>
 
   <text x="24" y="100" fill="#737373" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5">github (12m)</text>
-  <text x="138" y="100" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5">365 contributions · 9 public repos</text>
+  <text x="138" y="100" fill="#FAFAFA" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5">372 contributions · 9 public repos</text>
 
   <text x="24" y="128" fill="#737373" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5">top stack</text>
-  <rect data-lang-bar="TypeScript" x="24" y="142" width="163" height="7" fill="#E10600" />
-  <rect data-lang-bar="Python" x="187" y="142" width="125" height="7" fill="#A3A3A3" />
-  <rect data-lang-bar="JavaScript" x="312" y="142" width="92" height="7" fill="#3F3F46" />
-  <text data-stack-summary="1" x="24" y="170" fill="#D4D4D4" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5">TypeScript 43% · Python 33% · JavaScript 24%</text>
+  <rect data-lang-bar="TypeScript" x="24" y="142" width="194" height="7" fill="#E10600" />
+  <rect data-lang-bar="Python" x="218" y="142" width="106" height="7" fill="#A3A3A3" />
+  <rect data-lang-bar="JavaScript" x="324" y="142" width="80" height="7" fill="#3F3F46" />
+  <text data-stack-summary="1" x="24" y="170" fill="#D4D4D4" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5">TypeScript 51% · Python 28% · JavaScript 21%</text>
 
-  <text x="24" y="198" fill="#858585" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" letter-spacing="1.0">UPDATED DAILY VIA GITHUB ACTIONS · 2026-12-21 UTC</text>
+  <text x="24" y="198" fill="#858585" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" letter-spacing="1.0">UPDATED DAILY VIA GITHUB ACTIONS · 2026-12-22 UTC</text>
 
   <!-- Right Column: Off the Clock -->
   <text x="458" y="38" fill="#E10600" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5" font-weight="700" letter-spacing="1.6">// OFF_THE_CLOCK</text>
