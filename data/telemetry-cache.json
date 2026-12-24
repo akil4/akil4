@@ -1,24 +1,24 @@
 {
-  "contributions12m": 374,
+  "contributions12m": 381,
   "publicRepos": 9,
   "totalStars": 3,
   "topLanguages": [
     {
       "name": "TypeScript",
-      "pct": 54
+      "pct": 60
     },
     {
       "name": "Python",
-      "pct": 26
+      "pct": 23
     },
     {
       "name": "JavaScript",
-      "pct": 20
+      "pct": 17
     }
   ],
-  "npmLastMonth": 30,
-  "openVsxDownloads": 422,
+  "npmLastMonth": 27,
+  "openVsxDownloads": 432,
   "openVsxVersion": "1.1.1",
   "chesscomRapid": 632,
-  "updatedAt": "2026-12-23"
+  "updatedAt": "2026-12-24"
 }
