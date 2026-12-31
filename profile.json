@@ -4,7 +4,7 @@
   "locationLabel": "Chennai, India",
   "eyebrow": "SOFTWARE DEVELOPER · CHENNAI",
   "headlineSuffix": "WEB APPS, TOOLS & INTERFACES",
-  "stackLine": "web apps · Python data pipelines · dev tools in TS & Python",
+  "stackLine": "Postgres/Prisma web apps · Python pipelines · dev tools",
   "coordinatesLabel": "SEC-01 · 13.08°N",
   "handles": {
     "chesscom": "daikdiil"
@@ -15,18 +15,18 @@
     "openVsxExtension": "conventionalize-vscode"
   },
   "defaults": {
-    "contributions12m": 364,
-    "publicRepos": 9,
+    "contributions12m": 397,
+    "publicRepos": 10,
     "totalStars": 3,
     "topLanguages": [
-      { "name": "TypeScript", "pct": 43 },
-      { "name": "Python", "pct": 33 },
-      { "name": "JavaScript", "pct": 24 }
+      { "name": "TypeScript", "pct": 67 },
+      { "name": "Python", "pct": 19 },
+      { "name": "JavaScript", "pct": 14 }
     ],
-    "npmLastMonth": 30,
-    "openVsxDownloads": 404,
-    "openVsxVersion": "1.1.1",
+    "npmLastMonth": 31,
+    "openVsxDownloads": 666,
+    "openVsxVersion": "1.2.0",
     "chesscomRapid": 632,
-    "updatedAt": "2026-12-21"
+    "updatedAt": "2026-12-31"
   }
 }
